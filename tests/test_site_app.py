@@ -102,8 +102,8 @@ def test_every_page_runs_without_an_error_and_has_no_free_text_box(page, title):
 def test_every_page_but_the_overview_starts_with_a_note_on_how_old_the_data_are(page):
     # the age is the one in the last publish run's record (it changes with every publish), so the
     # test reads it from the committed run log instead of remembering a number
-    age = data.last_run()["monitoring"]["freshness"]["age_days"]
-    assert age == 56  # fresh: the newest month (Sep 2026) is under 100 days old
+    recorded = data.last_run()["monitoring"]["freshness"]
+    assert recorded["status"] == "fresh" and 0 <= recorded["age_days"] <= recorded["max_age_days"]
     for title in overview.TAB_NAMES[1:]:
         chips = [m.value for m in page(title).markdown if "-badge[Data to " in m.value]
         assert len(chips) == 1, title
@@ -1283,7 +1283,7 @@ def test_once_a_conversation_has_started_the_examples_are_gone_but_the_box_stays
 # ---------------------- the site's name
 
 
-SITE_NAME = "Osteoarthritis and Rheumatoid Arthritis Market Share Forecasting Pipeline"
+SITE_NAME = "Osteoarthritis Market Intelligence Forecasting Pipeline"
 
 
 def test_every_page_carries_the_sites_name_as_its_title(page):

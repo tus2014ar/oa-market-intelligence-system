@@ -189,8 +189,9 @@ def test_segments_can_be_grouped_three_ways_and_the_forecast_caveats_are_there(o
 
 def test_the_limits_of_the_analysis_travel_with_the_status(open_client):
     status = open_client.get("/v1/status").json()
-    # the age is the one stored when the data were published (56 days after the month ended)
-    assert status["freshness"] == "fresh" and status["age_days"] == 56
+    # the age is the one stored when the data were published, so it changes with every publish
+    recorded = data.last_run()["monitoring"]["freshness"]
+    assert status["freshness"] == "fresh" and status["age_days"] == recorded["age_days"]
     assert status["limits"] and all(isinstance(line, str) for line in status["limits"])
     findings = open_client.get("/v1/findings").json()
     assert findings["count"] == 17 and len(findings["findings"]) == 17
