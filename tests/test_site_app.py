@@ -1283,7 +1283,7 @@ def test_once_a_conversation_has_started_the_examples_are_gone_but_the_box_stays
 # ---------------------- the site's name
 
 
-SITE_NAME = "Osteoarthritis and Rheumatoid Arthritis Market Share Forecasting Pipeline"
+SITE_NAME = "Osteoarthritis Market Intelligence Forecasting Pipeline"
 
 
 def test_every_page_carries_the_sites_name_as_its_title(page):
